@@ -1,0 +1,23 @@
+extends Control
+## Pilih dunia. Kartu (Card1..Card3) ada di scenes/WorldSelect.tscn.
+
+const KEYS := ["animal", "alphabet", "shape"]
+
+
+func _ready() -> void:
+    Game.wire(%BackButton)
+    %BackButton.pressed.connect(func(): Game.goto("res://scenes/Menu.tscn"))
+    for i in KEYS.size():
+        var card: Button = get_node("Card%d" % (i + 1))
+        Game.wire(card)
+        card.pressed.connect(_open_world.bind(KEYS[i]))
+        var earned: int = int(Game.world_stars[KEYS[i]])
+        for s in 3:
+            var star: TextureRect = card.get_node("Star%d" % (s + 1))
+            star.texture = Game.tex("res://assets/img/star_gold.png" if s < earned else "res://assets/img/star_gray.png")
+        Game.pop_in(card, 0.12 * i)
+
+
+func _open_world(key: String) -> void:
+    Game.current_world = key
+    Game.goto("res://scenes/Quiz.tscn")
