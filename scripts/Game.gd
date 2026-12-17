@@ -5,8 +5,16 @@ const FONT_PATH := "res://assets/fonts/font.ttf"   # taruh font Google Fonts di 
 const DEEP := Color(0.16, 0.22, 0.38)
 
 const SAVE_PATH := "user://progress.json"
+const STICKERS := {
+    "animal": ["cat", "dog", "cow", "lion", "rabbit", "elephant", "pig", "duck", "frog"],
+    "alphabet": ["apple", "ball", "cat", "fish", "cow", "elephant"],
+    "shape": ["circle", "square", "triangle", "star", "red", "blue", "yellow", "green"],
+}
+const LETTER_OF := {"apple": "A", "ball": "B", "cat": "K", "fish": "I", "cow": "S", "elephant": "G"}
 
 var world_stars := {"animal": 0, "alphabet": 0, "shape": 0}   # bintang terbaik per dunia (0-3)
+var stickers := {"animal": {}, "alphabet": {}, "shape": {}}   # id -> 1 biasa, 2 berkilau
+var new_sticker := ""
 var round_correct := 0   # benar tanpa salah di kuis
 var round_total := 5
 var last_total := 9
@@ -187,10 +195,47 @@ func star_rating(correct_first_try: int, total: int) -> int:
     return ceili(3.0 * correct_first_try / float(maxi(total, 1)))
 
 
+func award_sticker(world: String) -> void:
+    if not STICKERS.has(world):
+        return
+    var owned: Dictionary = stickers[world]
+    var pool: Array = []
+    for id in STICKERS[world]:
+        if not owned.has(id):
+            pool.append(id)
+    if pool.is_empty():
+        for id in STICKERS[world]:
+            if int(owned.get(id, 0)) < 2:
+                pool.append(id)
+    if pool.is_empty():
+        pool = STICKERS[world].duplicate()
+    new_sticker = String(pool.pick_random())
+    owned[new_sticker] = mini(int(owned.get(new_sticker, 0)) + 1, 2)
+    save_progress()
+
+
+func sticker_card(world: String, id: String, level: int, side: float) -> Panel:
+    var panel := Panel.new()
+    panel.size = Vector2(side, side)
+    panel.pivot_offset = panel.size / 2.0
+    panel.add_theme_stylebox_override("panel", _box_card(Color(1, 0.86, 0.3) if level >= 2 else Color.WHITE))
+    if level <= 0:
+        var unknown := make_label("?", int(side * 0.5))
+        panel.add_child(unknown)
+        unknown.size = panel.size
+        return panel
+    panel.add_child(make_image("res://assets/img/%s.png" % id, panel.size * 0.1, panel.size * 0.8))
+    if world == "alphabet":
+        var letter := make_label(LETTER_OF.get(id, ""), int(side * 0.3))
+        panel.add_child(letter)
+        letter.size = panel.size * 0.4
+    return panel
+
+
 func save_progress() -> void:
     var f := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
     if f:
-        f.store_string(JSON.stringify({"stars": world_stars, "music": music_on}))
+        f.store_string(JSON.stringify({"stars": world_stars, "stickers": stickers, "music": music_on}))
 
 
 func load_progress() -> void:
@@ -203,6 +248,15 @@ func load_progress() -> void:
         for k in world_stars:
             if data["stars"].has(k):
                 world_stars[k] = clampi(int(data["stars"][k]), 0, 3)
+    if typeof(data.get("stickers", {})) == TYPE_DICTIONARY:
+        var saved_stickers: Dictionary = data.get("stickers", {})
+        for world in stickers:
+            var saved_world: Variant = saved_stickers.get(world, {})
+            if typeof(saved_world) != TYPE_DICTIONARY:
+                continue
+            for id in saved_world:
+                if id in STICKERS[world]:
+                    stickers[world][id] = clampi(int(saved_world[id]), 1, 2)
     music_on = bool(data.get("music", true))
 
 
