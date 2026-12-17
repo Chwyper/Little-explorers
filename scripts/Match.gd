@@ -267,5 +267,5 @@ func _finish() -> void:
     Game.last_total = Game.round_total + items.size()
     var rating := Game.star_rating(Game.last_stars, Game.last_total)
     Game.world_stars[world] = maxi(int(Game.world_stars[world]), rating)
-    Game.save_progress()
+    Game.award_sticker(world)
     Game.goto("res://scenes/Result.tscn")

@@ -15,6 +15,16 @@ func _ready() -> void:
         %Sub.text = "Kamu adalah Little Explorer Hebat!"
     %Score.text = "Benar tanpa salah: %d dari %d" % [Game.last_stars, Game.last_total]
 
+    var level := int(Game.stickers[Game.current_world].get(Game.new_sticker, 0))
+    var card: Panel = Game.sticker_card(Game.current_world, Game.new_sticker, level, 120.0)
+    add_child(card)
+    card.position = Vector2(1100, 250)
+    Game.pop_in(card, 0.3)
+    var reward_text := Game.make_label("Stiker berkilau!" if level >= 2 else "Stiker baru!", 22)
+    add_child(reward_text)
+    reward_text.position = Vector2(1040, 378)
+    reward_text.size = Vector2(220, 45)
+
     for s in 3:
         var star: TextureRect = get_node("%%Star%d" % (s + 1))
         star.texture = Game.tex("res://assets/img/star_gold.png" if s < earned else "res://assets/img/star_gray.png")
