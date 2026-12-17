@@ -25,7 +25,6 @@ var items: Array = []
 var dragging: Control = null
 var grab := Vector2.ZERO
 var solved := 0
-var first_try := 0
 var locked := false
 
 @onready var prompt_label: Label = %Prompt
@@ -226,8 +225,6 @@ func _wrong(item: Control) -> void:
 func _solve(item: Control, hit: Dictionary) -> void:
     item.set_meta("done", true)
     item.mouse_filter = Control.MOUSE_FILTER_IGNORE
-    if int(item.get_meta("tries")) == 0:
-        first_try += 1
     Game.play("correct")
     var pi := randi() % PRAISE.size()
     feedback_label.text = PRAISE[pi]
@@ -263,9 +260,5 @@ func _update_progress() -> void:
 
 
 func _finish() -> void:
-    Game.last_stars = Game.round_correct + first_try
-    Game.last_total = Game.round_total + items.size()
-    var rating := Game.star_rating(Game.last_stars, Game.last_total)
-    Game.world_stars[world] = maxi(int(Game.world_stars[world]), rating)
     Game.award_sticker(world)
     Game.goto("res://scenes/Result.tscn")

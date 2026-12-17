@@ -30,7 +30,6 @@ const LETTER_COLORS := [Color(0.92, 0.3, 0.3), Color(0.25, 0.55, 0.92), Color(0.
 var world := "animal"
 var questions: Array = []
 var idx := 0
-var stars := 0
 var tries := 0
 var locked := false
 
@@ -194,8 +193,6 @@ func _on_answer(b: Button, is_correct: bool) -> void:
             hint_tween.kill()
             hint_tween = null
         b.scale = Vector2.ONE
-        if tries == 0:
-            stars += 1
         Game.play("correct")
         var pi := randi() % PRAISE.size()
         feedback_label.text = PRAISE[pi]
@@ -238,8 +235,6 @@ func _hint(b: Button) -> void:
 func _next() -> void:
     idx += 1
     if idx >= questions.size():
-        Game.round_correct = stars
-        Game.round_total = questions.size()
         Game.goto("res://scenes/Match.tscn")
     else:
         _show_question()

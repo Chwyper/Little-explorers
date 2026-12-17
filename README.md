@@ -7,7 +7,7 @@ Godot 4.3+ (GDScript). Gunakan Godot 4 versi Standard (BUKAN .NET, BUKAN Godot 3
 3. Nyalakan speaker/volume - game punya narasi suara dan suara hewan.
 
 ## Melihat & mengedit tampilan tanpa Play
-Panel FileSystem (kiri-bawah) -> folder `scenes` -> double-click `Menu.tscn` / `WorldSelect.tscn` / `Quiz.tscn` / `Result.tscn`.
+Panel FileSystem (kiri-bawah) -> folder `scenes` -> double-click `Menu.tscn` / `WorldSelect.tscn` / `Quiz.tscn` / `Result.tscn` / `Album.tscn`.
 Pilih tab **2D** di tengah atas. Semua gambar, teks, tombol bisa digeser & diubah di editor.
 Menjalankan scene yang sedang dibuka saja: F6.
 
@@ -26,8 +26,8 @@ Ganti font: taruh .ttf di assets/fonts/, lalu Project > Project Settings > GUI >
 - `tools/make_audio.py` membuat ulang semua suara (opsional; butuh espeak-ng, mbrola-id1, ffmpeg).
 
 ## Alur game
-Menu -> Pilih Dunia -> Kuis (5 soal) -> Seret & Letakkan (drag-and-drop) -> Hasil (1-3 bintang)
-Progress (bintang terbaik tiap dunia + musik) tersimpan otomatis di user://progress.json.
+Menu -> Pilih Dunia -> Kuis (5 soal) -> Seret & Letakkan (drag-and-drop) -> Hasil (stiker) -> Album Stiker
+Koleksi stiker tiap dunia (termasuk stiker berkilau) dan musik tersimpan otomatis di user://progress.json.
 Untuk reset: hapus file tersebut (Godot: menu Project > Open User Data Folder).
 
 ## Mengubah isi mini-game
@@ -37,7 +37,7 @@ Untuk reset: hapus file tersebut (Godot: menu Project > Open User Data Folder).
 
 ## Apa yang bisa diedit di editor (tanpa Play)
 Buka scene lewat FileSystem -> scenes -> double-click, lalu pilih tab 2D.
-- Menu.tscn, WorldSelect.tscn, Result.tscn : semua elemen.
+- Menu.tscn, WorldSelect.tscn, Result.tscn, Album.tscn : semua elemen.
 - Quiz.tscn  : Option1-3 (kartu jawaban), Image, Prompt, tombol, maskot. (Mode huruf memakai node "Letter" di dalam tiap Option.)
 - Match.tscn : Item1-4 (yang diseret) dan Target1-4 (kotak tujuan, beserta Icon & Label di dalamnya).
 Yang diatur script saat game jalan: isi gambar/teks, serta posisi & jumlah Item/Target (menyesuaikan dunia).

@@ -12,14 +12,9 @@ const STICKERS := {
 }
 const LETTER_OF := {"apple": "A", "ball": "B", "cat": "K", "fish": "I", "cow": "S", "elephant": "G"}
 
-var world_stars := {"animal": 0, "alphabet": 0, "shape": 0}   # bintang terbaik per dunia (0-3)
 var stickers := {"animal": {}, "alphabet": {}, "shape": {}}   # id -> 1 biasa, 2 berkilau
 var new_sticker := ""
-var round_correct := 0   # benar tanpa salah di kuis
-var round_total := 5
-var last_total := 9
 var current_world := "animal"
-var last_stars := 0
 var round_size := 5
 var music_on := true
 var welcomed := false      # sapaan suara di menu hanya sekali per sesi
@@ -191,10 +186,6 @@ func speak(word: String) -> void:
     say([word])
 
 
-func star_rating(correct_first_try: int, total: int) -> int:
-    return ceili(3.0 * correct_first_try / float(maxi(total, 1)))
-
-
 func award_sticker(world: String) -> void:
     if not STICKERS.has(world):
         return
@@ -235,7 +226,7 @@ func sticker_card(world: String, id: String, level: int, side: float) -> Panel:
 func save_progress() -> void:
     var f := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
     if f:
-        f.store_string(JSON.stringify({"stars": world_stars, "stickers": stickers, "music": music_on}))
+        f.store_string(JSON.stringify({"stickers": stickers, "music": music_on}))
 
 
 func load_progress() -> void:
@@ -244,11 +235,7 @@ func load_progress() -> void:
     var data = JSON.parse_string(FileAccess.get_file_as_string(SAVE_PATH))
     if typeof(data) != TYPE_DICTIONARY:
         return
-    if data.has("stars") and typeof(data["stars"]) == TYPE_DICTIONARY:
-        for k in world_stars:
-            if data["stars"].has(k):
-                world_stars[k] = clampi(int(data["stars"][k]), 0, 3)
-    if typeof(data.get("stickers", {})) == TYPE_DICTIONARY:
+    if typeof(data.get("stickers", {})) != TYPE_DICTIONARY:
         var saved_stickers: Dictionary = data.get("stickers", {})
         for world in stickers:
             var saved_world: Variant = saved_stickers.get(world, {})

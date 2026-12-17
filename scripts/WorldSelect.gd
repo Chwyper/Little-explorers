@@ -15,10 +15,13 @@ func _ready() -> void:
         var card: Button = get_node("Card%d" % (i + 1))
         Game.wire(card)
         card.pressed.connect(_open_world.bind(KEYS[i]))
-        var earned: int = int(Game.world_stars[KEYS[i]])
         for s in 3:
-            var star: TextureRect = card.get_node("Star%d" % (s + 1))
-            star.texture = Game.tex("res://assets/img/star_gold.png" if s < earned else "res://assets/img/star_gray.png")
+            card.get_node("Star%d" % (s + 1)).hide()
+        var world: String = KEYS[i]
+        var count := Game.make_label("Stiker: %d / %d" % [Game.stickers[world].size(), Game.STICKERS[world].size()], 26)
+        card.add_child(count)
+        count.position = Vector2(0, card.get_node("Star1").position.y)
+        count.size = Vector2(card.size.x, 50)
         Game.pop_in(card, 0.12 * i)
 
 
