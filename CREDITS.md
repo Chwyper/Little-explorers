@@ -19,3 +19,10 @@
 
 ## Efek suara & musik (click, correct, wrong, win, bgm)
 - Bawaan prototype (dibuat dengan skrip).
+
+## Background Music
+
+Carefree by Kevin MacLeod (incompetech.com)
+Licensed under Creative Commons Attribution 4.0
+https://creativecommons.org/licenses/by/4.0/
+Converted to mono WAV, 44.1 kHz.
