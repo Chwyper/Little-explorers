@@ -7,6 +7,10 @@ const KEYS := ["animal", "alphabet", "shape"]
 func _ready() -> void:
     Game.wire(%BackButton)
     %BackButton.pressed.connect(func(): Game.goto("res://scenes/Menu.tscn"))
+    var album := Game.make_button("Album", Color(0.55, 0.4, 0.85), Vector2(190, 68), 30)
+    add_child(album)
+    album.position = Vector2(1060, 20)
+    album.pressed.connect(func(): Game.goto("res://scenes/Album.tscn"))
     for i in KEYS.size():
         var card: Button = get_node("Card%d" % (i + 1))
         Game.wire(card)

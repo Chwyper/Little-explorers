@@ -36,6 +36,10 @@ func _ready() -> void:
     Game.wire(%WorldsButton)
     %AgainButton.pressed.connect(func(): Game.goto("res://scenes/Quiz.tscn"))
     %WorldsButton.pressed.connect(func(): Game.goto("res://scenes/WorldSelect.tscn"))
+    var album := Game.make_button("Album Stiker", Color(0.55, 0.4, 0.85), Vector2(220, 68), 28)
+    add_child(album)
+    album.position = Vector2(530, 630)
+    album.pressed.connect(func(): Game.goto("res://scenes/Album.tscn"))
 
     # narasi setelah jingle kemenangan
     if all_done:
